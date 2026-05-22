@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <title>Admissions 2026–27 | CMR International School Bowenpally, Secunderabad</title>
+  <meta name="description" content="Admissions are now open at CMR International School, Bowenpally for the 2026–27 academic year. Learn about our admission process, age criteria, required documents, and enquire today." />
+  <link rel="canonical" href="https://cmrinternationalschool.com/admissions.html" />
+
+  <meta property="og:type"        content="website" />
+  <meta property="og:title"       content="Admissions 2026–27 — CMR International School, Bowenpally" />
+  <meta property="og:description" content="Secure your child's future at CMR International High School. Admissions open for Pre-KG to Grade 10. Contact us to begin your admission journey today." />
+  <meta property="og:url"         content="https://cmrinternationalschool.com/admissions.html" />
+  <meta property="og:image"       content="Images/DSC01264-1-scaled (1).jpg" />
+  <meta property="og:site_name"   content="CMR International School" />
+
+  <link rel="icon" type="image/png" href="Images/CMRIS-BNPLY-e1745048560340 (1).png" />
+  <link rel="apple-touch-icon"       href="Images/CMRIS-BNPLY-e1745048560340 (1).png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  
+  <style>
+    /* ── Admission Specific Styles ── */
+    .admission-steps { display: flex; flex-direction: column; gap: 0; counter-reset: step-counter; }
+    .admission-step { display: flex; gap: var(--sp-6); align-items: flex-start; position: relative; padding-bottom: var(--sp-8); counter-increment: step-counter; }
+    .admission-step:last-child { padding-bottom: 0; }
+    .admission-step::before { content: ''; position: absolute; left: 22px; top: 46px; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--clr-orange), transparent); }
+    .admission-step:last-child::before { display: none; }
+    .admission-step__number { width: 46px; height: 46px; border-radius: 50%; background: var(--grad-orange); color: var(--clr-white); font-family: var(--font-display); font-weight: var(--fw-bold); font-size: var(--fs-lg); display: flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative; z-index: 1; box-shadow: 0 4px 16px rgba(232,89,12,0.3); }
+    .admission-step__number::before { content: counter(step-counter, decimal-leading-zero); }
+    .admission-step__body { padding-top: 0.6rem; }
+    .admission-step__title { font-family: var(--font-display); font-size: var(--fs-lg); font-weight: var(--fw-semibold); color: var(--clr-navy); margin-bottom: var(--sp-2); letter-spacing: var(--ls-tight); }
+    .admission-step__desc { font-size: var(--fs-sm); color: var(--clr-gray-500); line-height: var(--lh-relaxed); }
+
+    .doc-checklist { display: flex; flex-direction: column; gap: var(--sp-3); }
+    .doc-item { display: flex; align-items: center; gap: var(--sp-4); padding: var(--sp-4) var(--sp-5); background: var(--clr-white); border-radius: var(--radius-xl); border: 1px solid var(--clr-gray-100); box-shadow: var(--shadow-card); transition: all var(--transition-base); }
+    .doc-item:hover { border-color: var(--clr-orange); box-shadow: var(--shadow-orange); transform: translateX(4px); }
+    .doc-item__icon { width: 44px; height: 44px; border-radius: var(--radius-lg); background: var(--grad-orange); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--clr-white); }
+    .doc-item__title { font-size: var(--fs-base); font-weight: var(--fw-semibold); color: var(--clr-navy); }
+
+    .faq-item { background: var(--clr-white); border-radius: var(--radius-xl); border: 1px solid var(--clr-gray-200); margin-bottom: var(--sp-3); overflow: hidden; transition: all 0.3s; }
+    .faq-item.active { border-color: var(--clr-purple); box-shadow: var(--shadow-md); }
+    .faq-question { width: 100%; text-align: left; background: none; border: none; padding: var(--sp-4) var(--sp-5); font-family: var(--font-ui); font-size: var(--fs-base); font-weight: var(--fw-semibold); color: var(--clr-navy); display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+    .faq-icon { width: 24px; height: 24px; border-radius: 50%; background: var(--clr-gray-100); display: flex; align-items: center; justify-content: center; transition: all 0.3s; flex-shrink: 0; color: var(--clr-gray-600); }
+    .faq-item.active .faq-icon { background: var(--clr-purple); color: var(--clr-white); transform: rotate(180deg); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+    .faq-item.active .faq-answer { max-height: 300px; }
+    .faq-answer__inner { padding: 0 var(--sp-5) var(--sp-4) var(--sp-5); font-size: var(--fs-sm); color: var(--clr-gray-500); line-height: var(--lh-relaxed); }
+  </style>
+</head>
+<body>
+
+<!-- ==================== ANNOUNCEMENT BAR ==================== -->
+<div id="announcementBar" class="announcement-bar" role="banner">
+  <div class="container">
+    <div class="announcement-bar__inner">
+      <span class="announcement-bar__pulse"></span>
+      <span>Admissions Open for 2026–27 Academic Year &nbsp;&mdash;&nbsp;
+        <a href="#enquiry" class="announcement-bar__link">Enquire Now &rarr;</a>
+      </span>
+    </div>
+  </div>
+  <button id="announcementClose" class="announcement-bar__close" aria-label="Close announcement">&times;</button>
+</div>
+
+<!-- ==================== HEADER ==================== -->
+<header id="siteHeader" class="site-header">
+  <div class="container">
+    <nav class="header-inner" role="navigation" aria-label="Main navigation">
+      <a href="index.html" class="site-logo" aria-label="CMR International School — Home">
+        <img src="Images/CMRIS-BNPLY-e1745048560340 (1).png" alt="CMR International School Logo" class="site-logo__img" width="160" height="48" />
+      </a>
+      <ul class="nav-menu" role="list">
+        <li><a href="index.html"             class="nav-menu__link">Home</a></li>
+        <li><a href="about.html"             class="nav-menu__link">About</a></li>
+        <li><a href="academics.html"         class="nav-menu__link">Academics</a></li>
+        <li><a href="admissions.html"        class="nav-menu__link active">Admissions</a></li>
+        <li><a href="facilities.html"        class="nav-menu__link">Facilities</a></li>
+        <li><a href="gallery.html"           class="nav-menu__link">Gallery</a></li>
+        <li><a href="mandatory-disclosure.html" class="nav-menu__link">Mandatory Disclosure</a></li>
+        <li><a href="contact.html"           class="nav-menu__link">Contact</a></li>
+        <li><a href="alumni.html" class="nav-menu__link">Alumni</a></li>
+      </ul>
+      <div class="header-actions">
+        <a href="tel:+918099669669" class="header-phone" aria-label="Call us">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5 19.79 19.79 0 01.02 2.86 2 2 0 012 .67h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.5a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 15.5z"/></svg>
+          80996 69669
+        </a>
+        <a href="#enquiry" class="btn btn-primary btn--sm">Enquire Now</a>
+        <button id="navToggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- ==================== MOBILE NAV ==================== -->
+<div id="mobileNav" class="mobile-nav" aria-hidden="true">
+  <div id="mobileNavBackdrop" class="mobile-nav__backdrop"></div>
+  <div class="mobile-nav__drawer" role="dialog" aria-label="Mobile navigation">
+    <div class="mobile-nav__header">
+      <img src="Images/CMRIS-BNPLY-e1745048560340 (1).png" alt="CMR International School" class="mobile-nav__logo" />
+    </div>
+    <button id="mobileNavClose" class="mobile-nav__close" aria-label="Close menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <nav class="mobile-nav__menu">
+      <a href="index.html"             class="mobile-nav__link">Home</a>
+      <a href="about.html"             class="mobile-nav__link">About Us</a>
+      <a href="academics.html"         class="mobile-nav__link">Academics</a>
+      <a href="admissions.html"        class="mobile-nav__link active">Admissions</a>
+      <a href="facilities.html"        class="mobile-nav__link">Facilities</a>
+      <a href="gallery.html"           class="mobile-nav__link">Gallery</a>
+      <a href="contact.html"           class="mobile-nav__link">Contact</a>
+      <a href="alumni.html" class="mobile-nav__link">Alumni</a>
+      <a href="mandatory-disclosure.html" class="mobile-nav__link">Mandatory Disclosure</a>
+    </nav>
+    <div class="mobile-nav__footer">
+      <a href="tel:+918099669669" class="btn btn-primary" style="justify-content:center;">Call 80996 69669</a>
+      <a href="#enquiry"          class="btn btn-outline-purple" style="justify-content:center;">Admissions 2026–27</a>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE HERO ==================== -->
+<section class="page-hero">
+  <div class="page-hero-grid"></div>
+  <div class="container">
+    <div class="page-hero__content reveal reveal-up">
+      <div class="eyebrow eyebrow--white">Join Us</div>
+      <h1 class="page-hero__title">Admissions <br/><em>2026–27</em>.</h1>
+      <p class="page-hero__desc">We are excited to welcome new students and families to our vibrant learning community. Discover our admission process and secure your child's place today.</p>
+      <div class="page-hero__breadcrumb">
+        <a href="index.html">Home</a>
+        <span>Admissions</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ==================== AGE CRITERIA & DOCUMENTS ==================== -->
+<section class="section section--cream">
+  <div class="container">
+    <div class="grid-2 align-items-start">
+      
+      <!-- Age Criteria -->
+      <div class="reveal reveal-up">
+        <div class="section-label section-label--purple">Eligibility</div>
+        <h2 class="section-title">Age Criteria</h2>
+        <div style="overflow-x:auto; background:var(--clr-white); border-radius:var(--radius-xl); box-shadow:var(--shadow-sm); padding:1rem;">
+          <table style="width:100%; border-collapse:collapse; font-size:var(--fs-sm);">
+            <thead>
+              <tr style="border-bottom:2px solid var(--clr-gray-200); text-align:left;">
+                <th style="padding:1rem; color:var(--clr-navy);">Grade</th>
+                <th style="padding:1rem; color:var(--clr-navy);">Age Requirement</th>
+                <th style="padding:1rem; color:var(--clr-navy);">Level</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid var(--clr-gray-100);">
+                <td style="padding:1rem; font-weight:var(--fw-semibold);">Pre-KG</td>
+                <td style="padding:1rem; color:var(--clr-gray-600);">3 years and above</td>
+                <td style="padding:1rem; color:var(--clr-gray-500);">Play-based Learning</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--clr-gray-100);">
+                <td style="padding:1rem; font-weight:var(--fw-semibold);">LKG</td>
+                <td style="padding:1rem; color:var(--clr-gray-600);">3 - 4 years</td>
+                <td style="padding:1rem; color:var(--clr-gray-500);">Pre-Primary</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--clr-gray-100);">
+                <td style="padding:1rem; font-weight:var(--fw-semibold);">UKG</td>
+                <td style="padding:1rem; color:var(--clr-gray-600);">4 - 5 years</td>
+                <td style="padding:1rem; color:var(--clr-gray-500);">Pre-Primary</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--clr-gray-100);">
+                <td style="padding:1rem; font-weight:var(--fw-semibold);">Grade 1</td>
+                <td style="padding:1rem; color:var(--clr-gray-600);">5 - 6 years</td>
+                <td style="padding:1rem; color:var(--clr-gray-500);">CBSE Primary</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--clr-gray-100);">
+                <td style="padding:1rem; font-weight:var(--fw-semibold);">Grade 2 to 5</td>
+                <td style="padding:1rem; color:var(--clr-gray-600);">6 - 10 years</td>
+                <td style="padding:1rem; color:var(--clr-gray-500);">CBSE Primary</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--clr-gray-100);">
+                <td style="padding:1rem; font-weight:var(--fw-semibold);">Grade 6 to 8</td>
+                <td style="padding:1rem; color:var(--clr-gray-600);">10 - 13 years</td>
+                <td style="padding:1rem; color:var(--clr-gray-500);">CBSE Middle</td>
+              </tr>
+              <tr>
+                <td style="padding:1rem; font-weight:var(--fw-semibold);">Grade 9 to 10</td>
+                <td style="padding:1rem; color:var(--clr-gray-600);">13 - 15 years</td>
+                <td style="padding:1rem; color:var(--clr-gray-500);">CBSE Secondary</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Documents Required -->
+      <div class="reveal reveal-up delay-200">
+        <div class="section-label section-label--orange">Checklist</div>
+        <h2 class="section-title">Documents Required</h2>
+        <div class="doc-checklist">
+          <div class="doc-item">
+            <div class="doc-item__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            </div>
+            <div class="doc-item__title">Birth Certificate (Copy)</div>
+          </div>
+          <div class="doc-item">
+            <div class="doc-item__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div class="doc-item__title">Aadhaar Card (Student & Parents)</div>
+          </div>
+          <div class="doc-item">
+            <div class="doc-item__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div class="doc-item__title">4 Passport Size Photographs</div>
+          </div>
+          <div class="doc-item">
+            <div class="doc-item__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M9 14h6"/><path d="M9 10h6"/></svg>
+            </div>
+            <div class="doc-item__title">Previous School Report Card (Grade 1 & above)</div>
+          </div>
+          <div class="doc-item">
+            <div class="doc-item__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <div class="doc-item__title">Original Transfer Certificate (Grade 1 & above)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ENQUIRY SECTION & FAQ ==================== -->
+<section id="enquiry" class="section section--gray">
+  <div class="container">
+    <div class="grid-2 align-items-start">
+      
+      <!-- FAQ -->
+      <div class="reveal reveal-left">
+        <div class="section-label section-label--purple">FAQ</div>
+        <h2 class="section-title">Common <em>Questions</em></h2>
+        
+        <div class="faq-list" style="margin-top:2rem;">
+          <div class="faq-item">
+            <button class="faq-question">What is the curriculum followed at CMR?<span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+            <div class="faq-answer"><div class="faq-answer__inner">We strictly follow the Central Board of Secondary Education (CBSE) curriculum from Grade 1 to 10, integrated with experiential learning and special programs.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">Do you provide transport facilities?<span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+            <div class="faq-answer"><div class="faq-answer__inner">Yes, we provide safe, GPS-enabled school bus services covering an extensive radius around Bowenpally. Every bus has an attendant.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">What is the student-teacher ratio?<span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+            <div class="faq-answer"><div class="faq-answer__inner">We maintain a healthy student-teacher ratio to ensure personalized attention, typically around 30:1, allowing our educators to understand each child's needs.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">Are there extra-curricular activities?<span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+            <div class="faq-answer"><div class="faq-answer__inner">Absolutely! We emphasize holistic development with programs in Abacus, Vedic Math, Sports, Yoga, Music, Dance, and various clubs like Robotics and Debate.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">How can I schedule a campus visit?<span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+            <div class="faq-answer"><div class="faq-answer__inner">You can schedule a campus visit by calling our admission office at 8099669669 or 7794057667 between 8:00 AM and 4:00 PM, Monday to Saturday.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Enquiry Form -->
+      <div class="reveal reveal-right delay-200">
+        <div style="background:var(--clr-white); padding:3rem; border-radius:var(--radius-3xl); box-shadow:var(--shadow-2xl);">
+          <h3 class="section-title" style="margin-bottom:0.5rem; font-size:var(--fs-2xl);">Submit an Enquiry</h3>
+          <p class="section-body" style="margin-bottom:2rem; font-size:var(--fs-sm);">Fill out the form below and our admissions counselor will reach out to you within 24 hours.</p>
+          
+          <form class="enquiry-form" id="admissionsForm" action="#" method="POST">
+            <div class="form-group">
+              <label class="form-label" for="parentName">Parent/Guardian Name *</label>
+              <input type="text" id="parentName" class="form-input" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="childName">Child's Name</label>
+              <input type="text" id="childName" class="form-input" />
+            </div>
+            <div class="grid-2" style="gap:1rem;">
+              <div class="form-group">
+                <label class="form-label" for="phone">Phone Number *</label>
+                <input type="tel" id="phone" class="form-input" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">Email Address</label>
+                <input type="email" id="email" class="form-input" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="grade">Seeking Admission For *</label>
+              <select id="grade" class="form-input" required>
+                <option value="">Select Grade</option>
+                <option value="Pre-KG">Pre-KG</option>
+                <option value="LKG">LKG</option>
+                <option value="UKG">UKG</option>
+                <option value="Grade 1">Grade 1</option>
+                <option value="Grade 2">Grade 2</option>
+                <option value="Grade 3">Grade 3</option>
+                <option value="Grade 4">Grade 4</option>
+                <option value="Grade 5">Grade 5</option>
+                <option value="Grade 6">Grade 6</option>
+                <option value="Grade 7">Grade 7</option>
+                <option value="Grade 8">Grade 8</option>
+                <option value="Grade 9">Grade 9</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:2rem;">
+              <label class="form-label" for="message">Additional Message / Questions</label>
+              <textarea id="message" class="form-input" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn--lg" style="width:100%; justify-content:center;">Submit Enquiry</button>
+            <p id="formStatus" style="display:none; margin-top:1rem; font-size:var(--fs-sm); font-weight:var(--fw-medium); text-align:center; color:var(--clr-green);"></p>
+          </form>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-grid">
+        <!-- Brand -->
+        <div>
+          <img src="Images/CMRIS-BNPLY-e1745048560340 (1).png" alt="CMR International School" class="footer-logo-img" />
+          <p class="footer-desc">CMR International High School, Bowenpally — Shaping future leaders through world-class CBSE education, innovative learning, and holistic development since 2014.</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html"      class="footer-link">Home</a></li>
+            <li><a href="about.html"      class="footer-link">About Us</a></li>
+            <li><a href="academics.html"  class="footer-link">Academics</a></li>
+            <li><a href="admissions.html" class="footer-link">Admissions</a></li>
+            <li><a href="facilities.html" class="footer-link">Facilities</a></li>
+            <li><a href="gallery.html"    class="footer-link">Gallery</a></li>
+            <li><a href="contact.html"    class="footer-link">Contact Us</a></li>
+            <li><a href="alumni.html" class="footer-link">Alumni</a></li>
+          </ul>
+        </div>
+
+        <!-- Documents -->
+        <div>
+          <h4 class="footer-heading">Disclosure</h4>
+          <ul class="footer-links">
+            <li><a href="Mandatory Disclosure pdfs/cbse-extension-grant.pdf"          class="footer-link" target="_blank" rel="noopener">CBSE Extension Grant</a></li>
+            <li><a href="Mandatory Disclosure pdfs/society-registration.pdf"           class="footer-link" target="_blank" rel="noopener">Society Registration</a></li>
+            <li><a href="mandatory-disclosure.html"                                    class="footer-link">View All Documents</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="footer-heading">Contact Us</h4>
+          <div class="footer-contact-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>173, Hasmatpet Rd, Bowenpally,<br/>Secunderabad – 500011</span>
+          </div>
+          <div class="footer-contact-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5 19.79 19.79 0 01.02 2.86 2 2 0 012 .67h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.5a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 15.5z"/></svg>
+            <div><a href="tel:+918099669669">80996 69669</a><br/><a href="tel:+917794057667">77940 57667</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-bottom-text">&copy; <span id="currentYear">2026</span> CMR International High School. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button id="backToTop" class="back-to-top" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script src="js/main.js"></script>
+<script>
+  // FAQ Accordion
+  document.addEventListener('DOMContentLoaded', function() {
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      const btn = item.querySelector('.faq-question');
+      btn.addEventListener('click', () => {
+        const isActive = item.classList.contains('active');
+        faqItems.forEach(i => i.classList.remove('active'));
+        if (!isActive) item.classList.add('active');
+      });
+    });
+
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Basic form submission simulation
+    const form = document.getElementById('admissionsForm');
+    if(form) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const status = document.getElementById('formStatus');
+        status.textContent = "Thank you for your enquiry. We will contact you soon!";
+        status.style.display = "block";
+        form.reset();
+      });
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <title>Photo Gallery | CMR International School Bowenpally</title>
+  <meta name="description" content="View the photo gallery of CMR International High School, Bowenpally. Explore images of our campus, events, academics, sports, and world-class facilities." />
+  <link rel="canonical" href="https://cmrinternationalschool.com/gallery.html" />
+
+  <meta property="og:type"        content="website" />
+  <meta property="og:title"       content="Photo Gallery — CMR International School" />
+  <meta property="og:description" content="Glimpses of campus life, academics, sports, and events at CMR International High School, Bowenpally." />
+  <meta property="og:url"         content="https://cmrinternationalschool.com/gallery.html" />
+  <meta property="og:image"       content="Images/DSC00886-1-scaled (1).jpg" />
+  <meta property="og:site_name"   content="CMR International School" />
+
+  <link rel="icon" type="image/png" href="Images/CMRIS-BNPLY-e1745048560340 (1).png" />
+  <link rel="apple-touch-icon"       href="Images/CMRIS-BNPLY-e1745048560340 (1).png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/components.css" />
+
+  <style>
+    /* ── Gallery Specific Styles ── */
+    .gallery-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-3); margin-bottom: var(--sp-10); }
+    .filter-btn { background: var(--clr-white); border: 1px solid var(--clr-gray-200); padding: 0.75rem 1.5rem; border-radius: var(--radius-full); font-family: var(--font-ui); font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--clr-gray-600); cursor: pointer; transition: all 0.3s; }
+    .filter-btn:hover { border-color: var(--clr-purple); color: var(--clr-purple); }
+    .filter-btn.active { background: var(--clr-purple); border-color: var(--clr-purple); color: var(--clr-white); }
+    
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--sp-4); }
+    .gallery-item { position: relative; border-radius: var(--radius-xl); overflow: hidden; aspect-ratio: 4/3; cursor: pointer; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease-out); }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .gallery-item__overlay { position: absolute; inset: 0; background: rgba(45,27,105,0.4); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; }
+    .gallery-item:hover .gallery-item__overlay { opacity: 1; }
+    .gallery-item.hidden { display: none; }
+
+    /* Lightbox */
+    .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 9999; display: none; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; padding: var(--sp-4); backdrop-filter: blur(8px); }
+    .lightbox.active { display: flex; opacity: 1; }
+    .lightbox__close { position: absolute; top: var(--sp-6); right: var(--sp-6); background: rgba(255,255,255,0.1); border: none; color: white; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.3s; }
+    .lightbox__close:hover { background: rgba(255,255,255,0.2); }
+    .lightbox__img { max-width: 100%; max-height: 90vh; border-radius: var(--radius-lg); box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+    .lightbox__prev, .lightbox__next { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.1); border: none; color: white; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.3s; }
+    .lightbox__prev { left: var(--sp-6); }
+    .lightbox__next { right: var(--sp-6); }
+    .lightbox__prev:hover, .lightbox__next:hover { background: rgba(255,255,255,0.2); }
+    
+    @media (max-width: 768px) {
+      .lightbox__prev { left: var(--sp-2); }
+      .lightbox__next { right: var(--sp-2); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== HEADER ==================== -->
+<header id="siteHeader" class="site-header">
+  <div class="container">
+    <nav class="header-inner" role="navigation" aria-label="Main navigation">
+      <a href="index.html" class="site-logo" aria-label="CMR International School — Home">
+        <img src="Images/CMRIS-BNPLY-e1745048560340 (1).png" alt="CMR International School Logo" class="site-logo__img" width="160" height="48" />
+      </a>
+      <ul class="nav-menu" role="list">
+        <li><a href="index.html"             class="nav-menu__link">Home</a></li>
+        <li><a href="about.html"             class="nav-menu__link">About</a></li>
+        <li><a href="academics.html"         class="nav-menu__link">Academics</a></li>
+        <li><a href="admissions.html"        class="nav-menu__link">Admissions</a></li>
+        <li><a href="facilities.html"        class="nav-menu__link">Facilities</a></li>
+        <li><a href="gallery.html"           class="nav-menu__link active">Gallery</a></li>
+        <li><a href="mandatory-disclosure.html" class="nav-menu__link">Mandatory Disclosure</a></li>
+        <li><a href="contact.html"           class="nav-menu__link">Contact</a></li>
+        <li><a href="alumni.html" class="nav-menu__link">Alumni</a></li>
+      </ul>
+      <div class="header-actions">
+        <a href="tel:+918099669669" class="header-phone" aria-label="Call us">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5 19.79 19.79 0 01.02 2.86 2 2 0 012 .67h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.5a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 15.5z"/></svg>
+          80996 69669
+        </a>
+        <a href="admissions.html" class="btn btn-primary btn--sm">Enquire Now</a>
+        <button id="navToggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- ==================== MOBILE NAV ==================== -->
+<div id="mobileNav" class="mobile-nav" aria-hidden="true">
+  <div id="mobileNavBackdrop" class="mobile-nav__backdrop"></div>
+  <div class="mobile-nav__drawer" role="dialog" aria-label="Mobile navigation">
+    <div class="mobile-nav__header">
+      <img src="Images/CMRIS-BNPLY-e1745048560340 (1).png" alt="CMR International School" class="mobile-nav__logo" />
+    </div>
+    <button id="mobileNavClose" class="mobile-nav__close" aria-label="Close menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <nav class="mobile-nav__menu">
+      <a href="index.html"             class="mobile-nav__link">Home</a>
+      <a href="about.html"             class="mobile-nav__link">About Us</a>
+      <a href="academics.html"         class="mobile-nav__link">Academics</a>
+      <a href="admissions.html"        class="mobile-nav__link">Admissions</a>
+      <a href="facilities.html"        class="mobile-nav__link">Facilities</a>
+      <a href="gallery.html"           class="mobile-nav__link active">Gallery</a>
+      <a href="contact.html"           class="mobile-nav__link">Contact</a>
+      <a href="alumni.html" class="mobile-nav__link">Alumni</a>
+      <a href="mandatory-disclosure.html" class="mobile-nav__link">Mandatory Disclosure</a>
+    </nav>
+    <div class="mobile-nav__footer">
+      <a href="tel:+918099669669" class="btn btn-primary" style="justify-content:center;">Call 80996 69669</a>
+      <a href="admissions.html"   class="btn btn-outline-purple" style="justify-content:center;">Admissions 2026–27</a>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE HERO ==================== -->
+<section class="page-hero">
+  <div class="page-hero-grid"></div>
+  <div class="container">
+    <div class="page-hero__content reveal reveal-up">
+      <div class="eyebrow eyebrow--white">School Life</div>
+      <h1 class="page-hero__title">Photo <br/><em>Gallery</em>.</h1>
+      <p class="page-hero__desc">Take a visual journey through our vibrant campus. From rigorous academics to joyful events, see how CMR students learn, play, and grow.</p>
+      <div class="page-hero__breadcrumb">
+        <a href="index.html">Home</a>
+        <span>Gallery</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== GALLERY GRID ==================== -->
+<section class="section section--gray">
+  <div class="container">
+    
+    <div class="gallery-filter reveal reveal-up">
+      <button class="filter-btn active" data-filter="all">All Photos</button>
+      <button class="filter-btn" data-filter="events">Events &amp; Celebrations</button>
+      <button class="filter-btn" data-filter="academics">Academics</button>
+      <button class="filter-btn" data-filter="facilities">Campus &amp; Facilities</button>
+      <button class="filter-btn" data-filter="sports">Sports &amp; Activities</button>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid">
+      
+      <!-- Events -->
+      <div class="gallery-item reveal reveal-up" data-category="events">
+        <img src="Images/DSC00886-1-scaled (1).jpg" alt="School Event" loading="lazy" />
+        <div class="gallery-item__overlay">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+      </div>
+      <div class="gallery-item reveal reveal-up" data-category="events">
+        <img src="Images/DSC01364-1-scaled-e1744268255625 (1).jpg" alt="Student Performance" loading="lazy" />
+        <div class="gallery-item__overlay">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+      </div>
+
+      <!-- Academics -->
+      <div class="gallery-item reveal reveal-up" data-category="academics">
+        <img src="Images/DSC01264-1-scaled (1).jpg" alt="Classroom Learning" loading="lazy" />
+        <div class="gallery-item__overlay">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+      </div>
+      <div class="gallery-item reveal reveal-up" data-category="academics">
+        <img src="Images/DSC00748-1-scaled.jpg" alt="Students Studying" loading="lazy" />
+        <div class="gallery-item__overlay">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+      </div>
+      <div class="gallery-item reveal reveal-up" data-category="academics">
+        <img src="Images/DSC00779-1-scaled.jpg" alt="Pre-Primary Activity" loading="lazy" />
+        <div class="gallery-item__overlay">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+      </div>
+      <div class="gallery-item reveal reveal-up" data-category="academics">
+        <img src="Images/DSC00993-1-scaled.jpg" alt="Primary School Art" loading="lazy" />
+        <div class="gallery-item__overlay">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+      </div>
+
+      <!-- Facilities -->
+      <div class="gallery-item reveal reveal-up" data-category="facilities">
+        <img src="Images/045A6981-scaled (1).jpg" alt="Campus Building" loading="lazy" />
+        <div class="gallery-item__overlay">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+      </div>
+      <div class="gallery-item reveal reveal-up" data-category="facilities">
+        <img src="Images/DSC01338-1-scaled-e1745050272496.jpg" alt="Smart Classrooms" loading="lazy" />
+        <div class="gallery-item__overlay">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+      </div>
+      <div class="gallery-item reveal reveal-up" data-category="facilities">
+        <img src="Images/045A7248-scaled (1).jpg" alt="Science Laboratory" loading="lazy" />
+        <div class="gallery-item__overlay">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+      </div>
+      <div class="gallery-item reveal reveal-up" data-category="facilities">
+        <img src="Images/045A6899-scaled.jpg" alt="Computer Lab" loading="lazy" />
+        <div class="gallery-item__overlay">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+      </div>
+      <div class="gallery-item reveal reveal-up" data-category="facilities">
+        <img src="Images/045A7257-scaled (1).jpg" alt="Library" loading="lazy" />
+        <div class="gallery-item__overlay">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+      </div>
+      
+      <!-- Sports -->
+      <div class="gallery-item reveal reveal-up" data-category="sports">
+        <img src="Images/045A6622-scaled.jpg" alt="Sports Ground" loading="lazy" />
+        <div class="gallery-item__overlay">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ADMISSIONS CTA ==================== -->
+<section class="section section--purple" style="text-align:center;">
+  <div class="container">
+    <h2 class="section-title section-title--white">Ready to join our community?</h2>
+    <p class="section-body section-body--white" style="margin-inline:auto; margin-bottom:2.5rem;">Admissions for the 2026-27 academic year are now open. Secure a bright future for your child at CMR.</p>
+    <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <a href="admissions.html" class="btn btn-primary btn--lg">Apply Now</a>
+      <a href="contact.html" class="btn btn-outline-white btn--lg">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== LIGHTBOX ==================== -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox__close" id="lightboxClose" aria-label="Close lightbox">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <button class="lightbox__prev" id="lightboxPrev" aria-label="Previous image">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <img src="" alt="Gallery full size" class="lightbox__img" id="lightboxImg" />
+  <button class="lightbox__next" id="lightboxNext" aria-label="Next image">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-grid">
+        <!-- Brand -->
+        <div>
+          <img src="Images/CMRIS-BNPLY-e1745048560340 (1).png" alt="CMR International School" class="footer-logo-img" />
+          <p class="footer-desc">CMR International High School, Bowenpally — Shaping future leaders through world-class CBSE education, innovative learning, and holistic development since 2014.</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html"      class="footer-link">Home</a></li>
+            <li><a href="about.html"      class="footer-link">About Us</a></li>
+            <li><a href="academics.html"  class="footer-link">Academics</a></li>
+            <li><a href="admissions.html" class="footer-link">Admissions</a></li>
+            <li><a href="facilities.html" class="footer-link">Facilities</a></li>
+            <li><a href="gallery.html"    class="footer-link">Gallery</a></li>
+            <li><a href="contact.html"    class="footer-link">Contact Us</a></li>
+            <li><a href="alumni.html" class="footer-link">Alumni</a></li>
+          </ul>
+        </div>
+
+        <!-- Documents -->
+        <div>
+          <h4 class="footer-heading">Disclosure</h4>
+          <ul class="footer-links">
+            <li><a href="Mandatory Disclosure pdfs/cbse-extension-grant.pdf"          class="footer-link" target="_blank" rel="noopener">CBSE Extension Grant</a></li>
+            <li><a href="Mandatory Disclosure pdfs/society-registration.pdf"           class="footer-link" target="_blank" rel="noopener">Society Registration</a></li>
+            <li><a href="mandatory-disclosure.html"                                    class="footer-link">View All Documents</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="footer-heading">Contact Us</h4>
+          <div class="footer-contact-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>173, Hasmatpet Rd, Bowenpally,<br/>Secunderabad – 500011</span>
+          </div>
+          <div class="footer-contact-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5 19.79 19.79 0 01.02 2.86 2 2 0 012 .67h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.5a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 15.5z"/></svg>
+            <div><a href="tel:+918099669669">80996 69669</a><br/><a href="tel:+917794057667">77940 57667</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-bottom-text">&copy; <span id="currentYear">2026</span> CMR International High School. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+    
+    // Gallery Filter functionality is handled in main.js
+    
+    // Lightbox Logic
+    const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const lightboxPrev = document.getElementById('lightboxPrev');
+    const lightboxNext = document.getElementById('lightboxNext');
+    let currentIndex = 0;
+
+    function getVisibleItems() {
+      return galleryItems.filter(item => !item.classList.contains('hidden'));
+    }
+
+    function openLightbox(index) {
+      const visible = getVisibleItems();
+      if(visible.length === 0) return;
+      currentIndex = index;
+      const img = visible[currentIndex].querySelector('img');
+      lightboxImg.src = img.src;
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+      setTimeout(() => { lightboxImg.src = ''; }, 300);
+    }
+
+    function nextImage() {
+      const visible = getVisibleItems();
+      currentIndex = (currentIndex + 1) % visible.length;
+      lightboxImg.src = visible[currentIndex].querySelector('img').src;
+    }
+
+    function prevImage() {
+      const visible = getVisibleItems();
+      currentIndex = (currentIndex - 1 + visible.length) % visible.length;
+      lightboxImg.src = visible[currentIndex].querySelector('img').src;
+    }
+
+    galleryItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const visible = getVisibleItems();
+        const index = visible.indexOf(item);
+        if (index > -1) openLightbox(index);
+      });
+    });
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightboxNext.addEventListener('click', nextImage);
+    lightboxPrev.addEventListener('click', prevImage);
+    
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('active')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') nextImage();
+      if (e.key === 'ArrowLeft') prevImage();
+    });
+  });
+</script>
+</body>
+</html>
